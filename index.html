@@ -634,6 +634,29 @@ body:not(.guide-on) #guide{display:none}
 .bdg{text-align:center;font-size:.72rem;font-weight:800;filter:grayscale(1) brightness(.75);opacity:.65;transition:.4s}
 .bdg img{width:100%;border-radius:14px;display:block}
 .bdg.on{filter:none;opacity:1;animation:pok .8s}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+
+.gwrap{position:relative;pointer-events:auto}
+#guide-mute{position:absolute;left:-6px;bottom:-4px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#0b3f5c;color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+#guide-mute.off{background:#475569}
+#guide-mute.off::after{content:'';position:absolute;left:5px;right:5px;top:50%;height:3px;background:#ef4444;transform:rotate(-40deg);border-radius:2px}
+
+.daily{max-width:1100px;margin:0 auto 14px;padding:0 12px}
+.daily-in{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(247,201,72,.4),rgba(255,255,255,.2));border:3px solid #fff;border-radius:20px;padding:12px 16px;box-shadow:0 8px 24px rgba(10,40,100,.3);flex-wrap:wrap}
+.daily-ic{width:58px;height:58px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.daily-tx{flex:1;min-width:170px}.daily-tt{font-weight:900;font-size:1.05rem}.daily-sub{font-size:.8rem}
+.daily-st{display:flex;gap:14px;font-weight:800;font-size:.9rem;align-items:center}
+.clouds{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.clouds i{position:absolute;right:-240px;width:var(--w);height:calc(var(--w)*.38);background:rgba(255,255,255,.3);border-radius:60px;filter:blur(2px);animation:drift var(--s) linear infinite}
+.clouds i::before,.clouds i::after{content:'';position:absolute;background:inherit;border-radius:50%}
+.clouds i::before{width:45%;height:130%;left:12%;top:-55%}.clouds i::after{width:35%;height:110%;right:14%;top:-35%}
+@keyframes drift{to{transform:translateX(calc(-100vw - 480px))}}
+.no-anim .clouds{display:none}
+.sec-title2::before,.sec-title2::after{content:'';display:inline-block;width:38px;height:3px;background:#fff;border-radius:2px;vertical-align:middle;margin:0 10px;opacity:.7}
+.pcard:hover img,.tile:hover img{box-shadow:0 0 0 3px #fff,0 12px 28px rgba(10,40,100,.5)}
+.btn{border-radius:14px}
+button:focus-visible,.hot:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.clouds{display:none}}
 /* ── Shimmer loading placeholder ── */
 .shimmer{
   background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 75%);
@@ -649,10 +672,11 @@ body:not(.guide-on) #guide{display:none}
 <div class="splash-bar-wrap"><div class="splash-bar"></div></div></div>
 <!-- BG Layers -->
 <div class="bg-layer"></div>
+<div class="clouds" aria-hidden="true"><i style="top:10%;--s:95s;--w:170px"></i><i style="top:30%;--s:130s;--w:120px"></i><i style="top:62%;--s:110s;--w:200px"></i><i style="top:82%;--s:150s;--w:140px"></i></div>
 <div class="particles-layer" id="particles"></div>
 
 <div id="guide"><div id="guide-bub"></div>
-<img id="guide-av" src="assets/guide.webp" alt="المرشد الصغير" onclick="guideRepeat()"></div>
+<div class="gwrap"><img id="guide-av" src="assets/guide.webp" alt="المرشد الصغير" onclick="guideRepeat()"><button id="guide-mute" onclick="toggleVoice()" aria-label="كتم أو تشغيل صوت المرشد">🔊</button></div></div>
 <!-- Toast -->
 <div class="toasts" id="toasts"></div>
 
@@ -702,6 +726,7 @@ body:not(.guide-on) #guide{display:none}
 <button class="hot" style="left:80.3%;top:69.5%;width:15.2%;height:28.4%" onclick="showScreen('screen-learn')" aria-label="مركز التعلم"></button>
 </div></div>
 
+<div class="daily" id="daily"></div>
 <!-- Cards -->
 <div class="sec-title2">🌟 اختر وجهتك</div>
 <div class="card-grid">
@@ -925,18 +950,7 @@ body:not(.guide-on) #guide{display:none}
 <button class="tile" onclick="openCat('adv')" aria-label="ألعاب المغامرات"><img src="assets/G2_1.webp" alt="ألعاب المغامرات"></button>
 <button class="tile" onclick="openCat('create')" aria-label="ألعاب الإبداع"><img src="assets/G2_2.webp" alt="ألعاب الإبداع"></button>
 </div>
-    <div class="sec-title2">🎮 جميع الألعاب</div>
-    <div class="games-grid">
-      <div class="game-card" onclick="startMemGame()"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(124,58,237,.5),rgba(99,43,214,.3))">🧠</div><div class="game-info"><div class="game-title">لعبة الذاكرة</div><div class="game-meta"><span>🃏 بطاقات</span><span class="game-stars">⭐⭐⭐</span></div></div></div>
-      <div class="game-card" onclick="showMathGame()"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(6,182,212,.5),rgba(2,132,199,.3))">🏎️</div><div class="game-info"><div class="game-title">سباق الأرقام</div><div class="game-meta"><span>🔢 حساب</span><span class="game-stars">⭐⭐</span></div></div></div>
-      <div class="game-card" onclick="startWordGame()"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(16,185,129,.5),rgba(5,150,105,.3))">📝</div><div class="game-info"><div class="game-title">صيد الكلمات</div><div class="game-meta"><span>🔤 لغة</span><span class="game-stars">⭐⭐⭐</span></div></div></div>
-      <div class="game-card" onclick="startGeoGame()"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(245,158,11,.5),rgba(217,119,6,.3))">🌍</div><div class="game-info"><div class="game-title">استكشاف الكرة</div><div class="game-meta"><span>🗺️ جغرافيا</span><span class="game-stars">⭐⭐</span></div></div></div>
-      <div class="game-card" onclick="showScreen('screen-draw')"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(236,72,153,.5),rgba(219,39,119,.3))">🎨</div><div class="game-info"><div class="game-title">لوحة الرسم</div><div class="game-meta"><span>🖌️ إبداع</span><span class="game-stars">⭐⭐⭐</span></div></div></div>
-      <div class="game-card" onclick="showScreen('screen-challenges')"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(16,185,129,.4),rgba(5,150,105,.2))">❓</div><div class="game-info"><div class="game-title">مسابقة المعلومات</div><div class="game-meta"><span>🏆 تحدي</span><span class="game-stars">⭐⭐⭐</span></div></div></div>
-      <div class="game-card" onclick="showScreen('screen-adventure')"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(124,58,237,.4),rgba(6,182,212,.3))">🗺️</div><div class="game-info"><div class="game-title">مغامرة الكنز</div><div class="game-meta"><span>🏴‍☠️ مغامرة</span><span class="game-stars">⭐⭐⭐</span></div></div></div>
-      <div class="game-card" onclick="showScreen('screen-robot')"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(245,158,11,.4),rgba(239,68,68,.3))">🤖</div><div class="game-info"><div class="game-title">ابنِ روبوتك</div><div class="game-meta"><span>⚙️ بناء</span><span class="game-stars">⭐⭐⭐</span></div></div></div>
-      <div class="game-card" onclick="showScreen('screen-coding')"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(99,43,214,.4),rgba(16,185,129,.3))">💻</div><div class="game-info"><div class="game-title">تصميم ألعاب</div><div class="game-meta"><span>🧩 منطق</span><span class="game-stars">⭐⭐⭐</span></div></div></div>
-    </div>
+    
   </div>
 </div>
 
@@ -1127,7 +1141,12 @@ body:not(.guide-on) #guide{display:none}
       <div class="set-section-title">🔊 الصوت والحركة</div>
       <div class="set-list">
         <div class="set-row"><div class="set-lbl">🔊 الأصوات والمؤثرات</div><button class="toggle on" id="tg-sound" onclick="toggleS('sound')"></button></div>
-        <div class="set-row"><div class="set-lbl">🧒 المرشد الصغير (صوت طفل للشرح)</div><button class="toggle on" id="tg-guide" onclick="toggleS('guide')"></button></div>
+        <div class="set-row"><div class="set-lbl">🧒 إظهار المرشد الصغير</div><button class="toggle on" id="tg-guide" onclick="toggleS('guide')"></button></div>
+        <div class="set-row"><div class="set-lbl">🔊 صوت المرشد (نبرة طفل)</div><button class="toggle on" id="tg-voiceOn" onclick="toggleS('voiceOn')"></button></div>
+        <div class="set-row" style="flex-wrap:wrap;gap:8px"><div class="set-lbl">الصوت</div><select id="vsel" onchange="setVoice(this.value)" style="width:min(240px,100%)"></select></div>
+        <div class="set-row"><div class="set-lbl">نبرة الطفل</div><input type="range" min="1" max="2" step=".05" id="vpitch" oninput="setVPitch(this.value)" style="width:120px"></div>
+        <div class="set-row"><div class="set-lbl">سرعة الكلام</div><input type="range" min=".7" max="1.2" step=".05" id="vrate" oninput="setVRate(this.value)" style="width:120px"></div>
+        <div class="set-row" style="flex-wrap:wrap;gap:8px"><button class="btn btn-teal btn-sm" onclick="testVoice()">🔊 تجربة الصوت</button><div class="sub" id="vstat" style="font-size:.78rem;flex:1;min-width:160px"></div></div>
         <div class="set-row"><div class="set-lbl">✨ المؤثرات البصرية (كونفيتي...)</div><button class="toggle on" id="tg-fx" onclick="toggleS('fx')"></button></div>
         <div class="set-row"><div class="set-lbl">🌟 جسيمات الخلفية</div><button class="toggle on" id="tg-particles" onclick="toggleS('particles')"></button></div>
         <div class="set-row"><div class="set-lbl">⚡ سرعة الحركات</div><div class="flex ic g8"><input type="range" min="50" max="200" value="100" id="anim-sp" oninput="changeAnimSpeed(this.value)" style="width:100px"><span id="anim-val" class="gold">100%</span></div></div>
@@ -1347,7 +1366,7 @@ body:not(.guide-on) #guide{display:none}
 let S = {
   name:'بطل', age:10, ageGroup:'10-12', level:1, xp:0, xpNext:100,
   points:0, stars:0, path:'both',
-  settings:{night:false,sound:true,guide:true,fx:true,particles:true,notif:true,noanim:false,lang:'ar',textSize:100,animSpeed:100,theme:'default'},
+  settings:{night:false,sound:true,guide:true,voiceOn:true,vPitch:1.6,vRate:.95,vName:'',fx:true,particles:true,notif:true,noanim:false,lang:'ar',textSize:100,animSpeed:100,theme:'default'},
   progress:{math:0,language:0,science:0,geo:0,coding:0,skills:0},
   stats:{games:0,lessons:0,streak:0},
   achievements:{}, gp:{}, ageChosen:false, savedDrawings:[], savedRobot:null, savedBuild:null,
@@ -1455,7 +1474,7 @@ function updateUI(){
   const pmap={math:'p-math',language:'p-lang',science:'p-sci',geo:'p-geo',coding:'p-code',skills:'p-skills'};
   Object.keys(pmap).forEach(k=>{const el=g(pmap[k]);if(el)el.style.width=(S.progress[k]||0)+'%'});
   // toggles
-  ['night','sound','guide','fx','particles','notif','noanim'].forEach(k=>{
+  ['night','sound','guide','voiceOn','fx','particles','notif','noanim'].forEach(k=>{
     const el=g('tg-'+k);if(el)el.classList.toggle('on',!!S.settings[k]);
   });
   // settings labels
@@ -1484,6 +1503,9 @@ function updateUI(){
   document.documentElement.style.setProperty('--particle-opacity',S.settings.particles?1:0);
   document.body.classList.toggle('no-anim',!!S.settings.noanim);
   document.querySelectorAll('.bdg').forEach(e=>e.classList.toggle('on',!!S.achievements[e.dataset.a]));
+  const vp=g('vpitch');if(vp)vp.value=S.settings.vPitch;const vr=g('vrate');if(vr)vr.value=S.settings.vRate;
+  const gm=g('guide-mute');if(gm)gm.classList.toggle('off',!S.settings.voiceOn);
+  if(typeof renderDaily==='function')renderDaily();
   const hl=g('hud-lvl');if(hl)hl.textContent=S.level;
   const hp=g('hud-pts');if(hp)hp.textContent=S.points;
   applyGuide();
@@ -1527,7 +1549,7 @@ function onEnter(id){
   if(id==='screen-robot')initRobot();
   if(id==='screen-library')renderLib();
   if(id==='screen-achievements')updateUI();
-  if(id==='screen-settings')updateUI();
+  if(id==='screen-settings'){updateUI();loadVoices()}
 }
 
 // ── MODALS ──
@@ -1589,6 +1611,7 @@ function confirmPath(){
 // ── SETTINGS ──
 function toggleS(k){
   S.settings[k]=!S.settings[k];
+  if(k==='voiceOn'&&!S.settings.voiceOn&&'speechSynthesis' in window)speechSynthesis.cancel();
   if(k==='night')document.body.classList.toggle('night',S.settings.night);
   if(k==='noanim')document.body.classList.toggle('no-anim',S.settings.noanim);
   if(k==='particles')document.documentElement.style.setProperty('--particle-opacity',S.settings.particles?1:0);
@@ -1731,10 +1754,11 @@ function endMath(){
 }
 
 // ═══════════════ MEMORY GAME ═══════════════
-const EMOJIS=['🦁','🐘','🦊','🐬','🦋','🌸','🌈','⭐','🎮','🚀','🏆','💎','🎨','🍎','🌙','🔥','🎵','🦄'];
+let EMOJIS=[];
 let mCards=[],mFlipped=[],mMatched=0,mMoves=0,mMemTimer=null,mMemTime=0;
 function startMemGame(){showScreen('screen-memory');initMem(4)}
 function initMem(cols){
+  if(!EMOJIS.length)EMOJIS=Array.from({length:18},(_,i)=>shp(SHN[i%6],COL[Math.floor(i/6)],40));
   clearInterval(mMemTimer);mFlipped=[];mMatched=0;mMoves=0;mMemTime=0;
   document.getElementById('mm-t').textContent=0;document.getElementById('mm-m').textContent=0;document.getElementById('mem-win').classList.add('hide');
   const pairs=Math.floor(cols*cols/2);
@@ -1836,7 +1860,7 @@ function checkTrans(btn,c,cor){
   setTimeout(startTransGame,1200);
 }
 function startLettersGame(){
-  const ls=[{l:'أ',w:'أسد',e:'🦁'},{l:'ب',w:'بيت',e:'🏠'},{l:'ت',w:'تفاح',e:'🍎'},{l:'ث',w:'ثعلب',e:'🦊'},{l:'ج',w:'جمل',e:'🐫'},{l:'ح',w:'حصان',e:'🐴'},{l:'خ',w:'خيار',e:'🥒'},{l:'د',w:'دب',e:'🐻'},{l:'ذ',w:'ذئب',e:'🐺'},{l:'ر',w:'رمان',e:'🍎'}];
+  const ls=[{l:'أ',w:'أسد',e:'📖'},{l:'ب',w:'بيت',e:'🏠'},{l:'ت',w:'تفاح',e:'🍎'},{l:'ث',w:'ثعلب',e:'🦊'},{l:'ج',w:'جمل',e:'🐫'},{l:'ح',w:'حصان',e:'🐴'},{l:'خ',w:'خيار',e:'🥒'},{l:'د',w:'دب',e:'🐻'},{l:'ذ',w:'ذئب',e:'🐺'},{l:'ر',w:'رمان',e:'🍎'}];
   const item=ls[Math.floor(Math.random()*ls.length)];
   document.getElementById('w-clue').textContent=`${item.e} تبدأ بحرف:`;
   document.getElementById('w-disp').textContent=item.e+' '+item.l;
@@ -1979,12 +2003,12 @@ function endAdv(){
 // ═══════════════ LIBRARY ═══════════════
 const BOOKS=[
   {shelf:'📖 القصص',col:'rgba(124,58,237,.25)',items:[
-    {t:'الأرنب والسلحفاة',e:'🐰',cat:'قصة',body:`<h3>الأرنب والسلحفاة 🐰🐢</h3><p>في يوم من الأيام، كان أرنب يفتخر بسرعته الكبيرة ويقول للجميع: "أنا أسرع حيوان في الغابة!" فتحداه السلحفاة بسباق.</p><p>بدأ السباق وانطلق الأرنب بسرعة. لكنه استراح تحت شجرة وظن أنه سيتفوق على السلحفاة البطيئة. فنام الأرنب...</p><p>بينما السلحفاة استمرت تمشي ببطء دون توقف. وعندما استيقظ الأرنب كانت السلحفاة قد وصلت إلى النهاية!</p><p><strong style="color:var(--c-gold)">الدرس:</strong> المثابرة والاستمرار أهم من الموهبة والسرعة. 🌟</p>`},
-    {t:'النملة والجندب',e:'🐜',cat:'قصة',body:`<h3>النملة والجندب 🐜🦗</h3><p>في الصيف، كانت النملة تعمل بجد وتجمع الطعام للشتاء. أما الجندب فكان يغني ويلعب طوال اليوم.</p><p>قال الجندب للنملة: "لماذا تتعبين؟ تعالي العب معي!" أجابت النملة: "أعمل الآن لأرتاح لاحقاً."</p><p>جاء الشتاء بالبرد والثلج. وجد الجندب نفسه بدون طعام وطرق باب النملة. فأكرمته النملة وعلّمته أهمية العمل والاستعداد.</p><p><strong style="color:var(--c-gold)">الدرس:</strong> اعمل اليوم لتستمتع غداً. العمل والتخطيط أساس النجاح. 💪</p>`}
+    {t:'الأرنب والسلحفاة',e:'📖',cat:'قصة',body:`<h3>الأرنب والسلحفاة 🐰🐢</h3><p>في يوم من الأيام، كان أرنب يفتخر بسرعته الكبيرة ويقول للجميع: "أنا أسرع حيوان في الغابة!" فتحداه السلحفاة بسباق.</p><p>بدأ السباق وانطلق الأرنب بسرعة. لكنه استراح تحت شجرة وظن أنه سيتفوق على السلحفاة البطيئة. فنام الأرنب...</p><p>بينما السلحفاة استمرت تمشي ببطء دون توقف. وعندما استيقظ الأرنب كانت السلحفاة قد وصلت إلى النهاية!</p><p><strong style="color:var(--c-gold)">الدرس:</strong> المثابرة والاستمرار أهم من الموهبة والسرعة. 🌟</p>`},
+    {t:'النملة والجندب',e:'📖',cat:'قصة',body:`<h3>النملة والجندب 🐜🦗</h3><p>في الصيف، كانت النملة تعمل بجد وتجمع الطعام للشتاء. أما الجندب فكان يغني ويلعب طوال اليوم.</p><p>قال الجندب للنملة: "لماذا تتعبين؟ تعالي العب معي!" أجابت النملة: "أعمل الآن لأرتاح لاحقاً."</p><p>جاء الشتاء بالبرد والثلج. وجد الجندب نفسه بدون طعام وطرق باب النملة. فأكرمته النملة وعلّمته أهمية العمل والاستعداد.</p><p><strong style="color:var(--c-gold)">الدرس:</strong> اعمل اليوم لتستمتع غداً. العمل والتخطيط أساس النجاح. 💪</p>`}
   ]},
   {shelf:'🔬 العلوم',col:'rgba(16,185,129,.25)',items:[
     {t:'الفضاء الواسع',e:'🚀',cat:'علوم',body:`<h3>الفضاء الواسع 🚀</h3><p>الكون الذي نعيش فيه ضخم جداً لدرجة يصعب تخيلها. مجرتنا "درب التبانة" تحتوي على أكثر من <strong>200 مليار نجم!</strong></p><h3>المجموعة الشمسية</h3><p>تتكون مجموعتنا من الشمس وثمانية كواكب: عطارد 🪐 الزهرة 🌟 الأرض 🌍 المريخ ♂ المشتري ♃ زحل ♄ أورانوس ⛢ نبتون ♆</p><h3>حقائق رائعة</h3><p>⭐ أقرب نجم إلينا بعد الشمس يبعد 4.2 سنة ضوئية<br>🌙 القمر يبعد 384,000 كم عن الأرض<br>☀️ الشمس أكبر من الأرض بـ 1.3 مليون مرة!</p>`},
-    {t:'عالم الحيوانات',e:'🦁',cat:'علوم',body:`<h3>عالم الحيوانات المذهل 🦁</h3><h3>تصنيف الحيوانات</h3><p><strong>الثدييات:</strong> تلد صغيرها وترضعها. مثل: الأسد 🦁 الفيل 🐘 الحوت 🐋</p><p><strong>الطيور:</strong> تضع بيضاً ولها أجنحة. مثل: النسر 🦅 البطريق 🐧</p><p><strong>الزواحف:</strong> جلدها حرشفي. مثل: التمساح 🐊 الثعبان 🐍</p><p><strong>الأسماك:</strong> تعيش في الماء. 🐟</p><h3>حقائق مدهشة</h3><p>🐬 الدلفين ينام بنصف دماغه!<br>🦋 الفراشة تتذوق بقدميها!<br>🐘 الفيل الوحيد الذي لا يستطيع القفز!</p>`}
+    {t:'عالم الحيوانات',e:'📖',cat:'علوم',body:`<h3>عالم الحيوانات المذهل 🦁</h3><h3>تصنيف الحيوانات</h3><p><strong>الثدييات:</strong> تلد صغيرها وترضعها. مثل: الأسد 🦁 الفيل 🐘 الحوت 🐋</p><p><strong>الطيور:</strong> تضع بيضاً ولها أجنحة. مثل: النسر 🦅 البطريق 🐧</p><p><strong>الزواحف:</strong> جلدها حرشفي. مثل: التمساح 🐊 الثعبان 🐍</p><p><strong>الأسماك:</strong> تعيش في الماء. 🐟</p><h3>حقائق مدهشة</h3><p>🐬 الدلفين ينام بنصف دماغه!<br>🦋 الفراشة تتذوق بقدميها!<br>🐘 الفيل الوحيد الذي لا يستطيع القفز!</p>`}
   ]},
   {shelf:'🌍 معلومات عامة',col:'rgba(245,158,11,.25)',items:[
     {t:'بلدان العالم',e:'🌍',cat:'جغرافيا',body:`<h3>بلدان العالم 🌍</h3><h3>أكبر البلدان</h3><p>🇷🇺 روسيا - أكبر دولة في العالم<br>🇨🇦 كندا - ثاني أكبر دولة<br>🇺🇸 أمريكا - ثالث أكبر دولة</p><h3>الوطن العربي</h3><p>يتكون من 22 دولة تمتد من المحيط الأطلسي غرباً حتى الخليج العربي شرقاً.<br>🇸🇦 السعودية 🇪🇬 مصر 🇦🇪 الإمارات 🇶🇦 قطر 🇰🇼 الكويت 🇧🇭 البحرين 🇴🇲 عُمان</p>`},
@@ -2142,7 +2166,7 @@ function initBuild(){
 }
 function renderBuild(){
   const grid=document.getElementById('build-grid');if(!grid)return;
-  grid.innerHTML=buildG.map((c,i)=>`<div onclick="placeBuild(${i})" style="width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.9rem;border-radius:3px;cursor:pointer;border:1px solid rgba(255,255,255,.04);min-height:28px;background:rgba(255,255,255,.02)" onmouseenter="this.style.background='rgba(255,255,255,.08)'" onmouseleave="this.style.background='rgba(255,255,255,.02)'">${c}</div>`).join('');
+  grid.innerHTML=buildG.map((c,i)=>`<div onclick="placeBuild(${i})" style="width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.5rem;border-radius:3px;cursor:pointer;border:1px solid rgba(255,255,255,.04);min-height:28px;background:rgba(255,255,255,.02)" onmouseenter="this.style.background='rgba(255,255,255,.08)'" onmouseleave="this.style.background='rgba(255,255,255,.02)'">${c}</div>`).join('');
 }
 function placeBuild(i){buildG[i]=buildG[i]===selBlock?'':selBlock;renderBuild()}
 function clearBuild(){buildG=Array(80).fill('');renderBuild()}
@@ -2187,25 +2211,46 @@ const GUIDE={
 };
 let _gTimer=null,_lastSay='';
 function guideSay(t,speak=true){
-  if(!t||!S.settings.guide)return;
-  _lastSay=t;
-  const b=document.getElementById('guide-bub'),a=document.getElementById('guide-av');
-  if(!b)return;
-  b.textContent=t;b.classList.add('show');a.classList.add('talk');
-  clearTimeout(_gTimer);
+  if(!t||!S.settings.guide)return;_lastSay=t;
+  const b=document.getElementById('guide-bub'),a=document.getElementById('guide-av');if(!b)return;
+  b.textContent=t;b.classList.add('show');clearTimeout(_gTimer);
   _gTimer=setTimeout(()=>{b.classList.remove('show');a.classList.remove('talk')},Math.max(3500,t.length*85));
-  if(speak&&S.settings.sound&&'speechSynthesis' in window){
-    try{
-      speechSynthesis.cancel();
-      const u=new SpeechSynthesisUtterance(t);
-      const v=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang));
-      if(v)u.voice=v;
-      u.lang='ar-SA';u.pitch=1.9;u.rate=.92;u.volume=1;
-      u.onend=()=>a.classList.remove('talk');
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
+  if(speak)speakText(t,()=>a.classList.remove('talk'),()=>a.classList.add('talk'));
 }
+let _voices=[];
+function loadVoices(){_voices=('speechSynthesis' in window)?speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang)):[];fillVoiceSel()}
+if('speechSynthesis' in window){try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+function bestVoice(){
+  if(!_voices.length)loadVoices();if(!_voices.length)return null;
+  const m=S.settings.vName&&_voices.find(v=>v.name===S.settings.vName);if(m)return m;
+  const sc=v=>(/natural|neural|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/ar-(SA|EG|AE)/i.test(v.lang)?1:0)+(v.localService?0:1);
+  return _voices.slice().sort((a,b)=>sc(b)-sc(a))[0];
+}
+function speakText(t,onEnd,onStart){
+  if(!S.settings.sound||!S.settings.voiceOn||!('speechSynthesis' in window))return;
+  const v=bestVoice();if(!v)return;
+  try{
+    speechSynthesis.cancel();
+    const parts=t.match(/[^.!؟?،]+[.!؟?،]?/g)||[t];
+    parts.forEach((p,i)=>{
+      const u=new SpeechSynthesisUtterance(p.trim());u.voice=v;u.lang=v.lang;
+      u.pitch=Math.min(2,Math.max(.5,+S.settings.vPitch||1.6));u.rate=Math.min(1.4,Math.max(.6,+S.settings.vRate||.95));u.volume=1;
+      if(i===0&&onStart)u.onstart=onStart;if(i===parts.length-1&&onEnd){u.onend=onEnd;u.onerror=onEnd}
+      speechSynthesis.speak(u);
+    });
+  }catch(e){}
+}
+function fillVoiceSel(){
+  const sel=document.getElementById('vsel'),st=document.getElementById('vstat');if(!sel)return;
+  sel.innerHTML='<option value="">تلقائي (الأفضل)</option>'+_voices.map(v=>`<option value="${v.name.replace(/"/g,'')}">${v.name.replace(/[<>]/g,'')}</option>`).join('');
+  sel.value=S.settings.vName||'';
+  if(st)st.textContent=_voices.length?('تم العثور على '+_voices.length+' صوت عربي في جهازك.'):'لا يوجد صوت عربي في جهازك أو متصفحك، فسيظهر الكلام نصاً فقط. جرّب Chrome أو ثبّت صوتاً عربياً من إعدادات الجهاز.';
+}
+function setVoice(n){S.settings.vName=n;saveGame()}
+function setVPitch(v){S.settings.vPitch=+v;saveGame()}
+function setVRate(v){S.settings.vRate=+v;saveGame()}
+function testVoice(){const keep=S.settings.voiceOn;S.settings.voiceOn=true;guideSay('السلام عليكم! أنا رفيقك الصغير، هل تسمعني جيداً؟');S.settings.voiceOn=keep}
+function toggleVoice(){S.settings.voiceOn=!S.settings.voiceOn;if(!S.settings.voiceOn&&'speechSynthesis' in window)speechSynthesis.cancel();updateUI();saveGame();toast(S.settings.voiceOn?'تم تشغيل صوت المرشد':'تم كتم صوت المرشد','info',1500)}
 function guideRepeat(){guideSay(_lastSay||GUIDE['screen-home'])}
 function applyGuide(){document.body.classList.toggle('guide-on',!!S.settings.guide)}
 
@@ -2235,7 +2280,6 @@ toast=function(msg,type='info',dur){
   if(type==='ok')fxBurst(_lx,_ly,'★');
   if(type==='ng'){const a=document.querySelector('.screen.active .inner');if(a){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}}
 };
-if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
 
 // ═══════════ PHASE 3: GAME ENGINE ═══════════
 const $=id=>document.getElementById(id);
@@ -2301,6 +2345,7 @@ function finish(opt){
   const rec=gp(PL.id);rec.plays++;rec.best=Math.max(rec.best,PL.score);const was=rec.stars;rec.stars=Math.max(rec.stars,stars);
   let nxt=false;if(stars>=2&&PL.stage<5){rec.stage=Math.max(rec.stage||1,PL.stage+1);nxt=true}
   addPts(PL.score,'game');S.stats.games++;checkA('first_game',true);
+  if(!dailyDone()&&PL.id===dailyId()&&stars>=2){S.daily={d:new Date().toDateString(),done:true};addPts(50,'daily');toast('أنجزت مهمة اليوم! +50 نقطة','ok',2500)}
   checkA('gamer5',Object.values(S.gp).filter(x=>x.plays>0).length>=5);
   checkA('star15',Object.values(S.gp).reduce((a,x)=>a+x.stars,0)>=15);
   const el=$('stage');
@@ -2481,9 +2526,127 @@ regQuiz('quiz_geo','geo','عالمنا الكبير','أسئلة عن البلد
 regQuiz('quiz_lang','lang','لغتي الجميلة','حروف وكلمات ومعانٍ بالعربية','star','#f97316');
 regQuiz('quiz_islam','islam','قيمنا وثقافتنا','أسئلة عن ديننا وسيرة نبينا ﷺ','hex','#a855f7');
 
+// ═══════════ SVG ICON LIBRARY + emoji→SVG converter (no emoji ever shown) ═══════════
+const STAR_P='50,6 62,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 38,38';
+const ICO={
+star:`<polygon points="${STAR_P}" fill="#f7c948" stroke="#c98a00" stroke-width="5" stroke-linejoin="round"/>`,
+starx:`<polygon points="${STAR_P}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="6" stroke-linejoin="round"/>`,
+trophy:`<path d="M28 12h44v28a22 22 0 0 1-44 0z" fill="#f7c948" stroke="#c98a00" stroke-width="4"/><path d="M28 20H12c0 18 8 26 18 26M72 20h16c0 18-8 26-18 26" fill="none" stroke="#c98a00" stroke-width="5"/><rect x="44" y="60" width="12" height="16" fill="#c98a00"/><rect x="30" y="78" width="40" height="12" rx="4" fill="#8a5a00"/>`,
+medal:`<path d="M30 6l20 34 20-34z" fill="#ef4444"/><circle cx="50" cy="64" r="26" fill="#f7c948" stroke="#c98a00" stroke-width="5"/><polygon transform="translate(34 48) scale(.32)" points="${STAR_P}" fill="#fff"/>`,
+book:`<path d="M10 20c14-6 28-6 40 2 12-8 26-8 40-2v62c-14-6-28-6-40 2-12-8-26-8-40-2z" fill="#fff" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/><path d="M50 22v62" stroke="#2563eb" stroke-width="4"/>`,
+books:`<rect x="10" y="20" width="18" height="66" rx="3" fill="#ef4444"/><rect x="32" y="12" width="18" height="74" rx="3" fill="#3b82f6"/><rect x="54" y="24" width="18" height="62" rx="3" fill="#22c55e"/><rect x="76" y="30" width="14" height="56" rx="3" fill="#f7c948"/>`,
+note:`<rect x="20" y="8" width="60" height="84" rx="8" fill="#fff" stroke="#64748b" stroke-width="4"/><path d="M32 30h36M32 46h36M32 62h24" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>`,
+pad:`<rect x="8" y="28" width="84" height="46" rx="23" fill="#e5e7ff" stroke="#312e81" stroke-width="5"/><path d="M28 44v16M20 52h16" stroke="#312e81" stroke-width="6" stroke-linecap="round"/><circle cx="68" cy="46" r="5" fill="#ef4444"/><circle cx="78" cy="56" r="5" fill="#3b82f6"/>`,
+globe:`<circle cx="50" cy="50" r="40" fill="#3b82f6" stroke="#1e3a8a" stroke-width="4"/><path d="M30 28c10 0 14 8 10 14s-12 4-14 12-8 6-10 0c0-14 4-26 14-26zM60 52c8-4 20 0 22 10-4 14-16 22-26 20 4-10-4-18 4-30z" fill="#22c55e"/>`,
+map:`<path d="M10 22l26-10 28 10 26-10v66l-26 10-28-10-26 10z" fill="#fde68a" stroke="#a16207" stroke-width="4" stroke-linejoin="round"/><path d="M36 12v66M64 22v66" stroke="#a16207" stroke-width="3"/>`,
+bulb:`<path d="M50 8a28 28 0 0 0-14 52v10h28V60A28 28 0 0 0 50 8z" fill="#fde047" stroke="#ca8a04" stroke-width="4"/><rect x="36" y="74" width="28" height="8" rx="3" fill="#94a3b8"/><rect x="40" y="84" width="20" height="8" rx="3" fill="#64748b"/>`,
+gear:`<circle cx="50" cy="50" r="36" fill="none" stroke="#475569" stroke-width="12" stroke-dasharray="9 9.2"/><circle cx="50" cy="50" r="28" fill="#94a3b8" stroke="#475569" stroke-width="4"/><circle cx="50" cy="50" r="11" fill="#e2e8f0"/>`,
+home:`<path d="M8 48L50 12l42 36" fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 46v40h64V46L50 18z" fill="#fde68a" stroke="#b45309" stroke-width="4"/><rect x="42" y="58" width="16" height="28" fill="#b45309"/>`,
+check:`<circle cx="50" cy="50" r="42" fill="#22c55e"/><path d="M28 52l16 16 30-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`,
+cross:`<circle cx="50" cy="50" r="42" fill="#ef4444"/><path d="M33 33l34 34M67 33L33 67" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`,
+refresh:`<path d="M80 50a30 30 0 1 1-10-22" fill="none" stroke="#06b6d4" stroke-width="10" stroke-linecap="round"/><polygon points="62,10 88,30 58,40" fill="#06b6d4"/>`,
+heart:`<path d="M50 88C10 58 6 30 28 20c10-4 18 2 22 10 4-8 12-14 22-10 22 10 18 38-22 68z" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>`,
+heartx:`<path d="M50 88C10 58 6 30 28 20c10-4 18 2 22 10 4-8 12-14 22-10 22 10 18 38-22 68z" fill="#94a3b8" stroke="#475569" stroke-width="3"/><path d="M52 28l-8 20 10 8-8 18" fill="none" stroke="#fff" stroke-width="4"/>`,
+brain:`<path d="M50 14c-10-8-26-2-26 12-10 2-12 18-4 24-4 10 4 22 16 20 4 8 18 8 14 0 12 2 20-10 16-20 8-6 6-22-4-24 0-14-16-20-26-12z" fill="#f9a8d4" stroke="#be185d" stroke-width="4" stroke-linejoin="round"/><path d="M50 18v58" stroke="#be185d" stroke-width="3"/>`,
+flask:`<path d="M38 8h24M42 8v28L16 80c-4 8 2 14 10 14h48c8 0 14-6 10-14L58 36V8" fill="#e0f2fe" stroke="#0e7490" stroke-width="5" stroke-linejoin="round"/><path d="M26 68h48l8 14c2 4-2 8-6 8H24c-4 0-8-4-6-8z" fill="#22c55e"/>`,
+calc:`<rect x="18" y="6" width="64" height="88" rx="10" fill="#1d4ed8"/><rect x="28" y="16" width="44" height="18" rx="3" fill="#bfdbfe"/><g fill="#fff"><circle cx="34" cy="50" r="5"/><circle cx="50" cy="50" r="5"/><circle cx="66" cy="50" r="5"/><circle cx="34" cy="66" r="5"/><circle cx="50" cy="66" r="5"/><circle cx="66" cy="66" r="5"/><circle cx="34" cy="82" r="5"/><circle cx="50" cy="82" r="5"/><circle cx="66" cy="82" r="5"/></g>`,
+code:`<rect x="6" y="14" width="88" height="62" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="4"/><path d="M34 34L20 45l14 11M66 34l14 11-14 11M54 30l-8 30" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="80" width="48" height="8" rx="3" fill="#64748b"/>`,
+palette:`<path d="M50 8C24 8 6 28 6 52s20 40 40 40c10 0 12-8 6-14s-2-14 8-14h14c14 0 20-8 20-20C94 24 76 8 50 8z" fill="#fde68a" stroke="#a16207" stroke-width="4"/><circle cx="30" cy="42" r="7" fill="#ef4444"/><circle cx="48" cy="28" r="7" fill="#3b82f6"/><circle cx="68" cy="34" r="7" fill="#22c55e"/><circle cx="28" cy="62" r="7" fill="#a855f7"/>`,
+brush:`<path d="M76 8l16 16-38 38-16-16z" fill="#b45309"/><path d="M36 46l18 18c0 14-10 26-30 28 4-8 0-14-6-16 10 0 18-12 18-30z" fill="#3b82f6"/>`,
+chef:`<path d="M26 44c-14 0-20-16-8-24 4-12 22-14 28-4 8-8 24-4 24 10 10 4 10 18-4 18z" fill="#fff" stroke="#94a3b8" stroke-width="4"/><rect x="26" y="44" width="48" height="40" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="4"/>`,
+brief:`<rect x="8" y="30" width="84" height="56" rx="8" fill="#b45309"/><path d="M36 30V18h28v12" fill="none" stroke="#78350f" stroke-width="6"/><rect x="8" y="52" width="84" height="8" fill="#78350f"/><rect x="44" y="48" width="12" height="16" rx="2" fill="#f7c948"/>`,
+mount:`<polygon points="4,86 38,22 58,56 70,38 96,86" fill="#64748b" stroke="#334155" stroke-width="4" stroke-linejoin="round"/><polygon points="38,22 48,40 38,36 30,40" fill="#fff"/>`,
+gem:`<polygon points="26,12 74,12 94,38 50,92 6,38" fill="#38bdf8" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/><path d="M6 38h88M26 12l24 26 24-26M50 38v54" fill="none" stroke="#0369a1" stroke-width="3"/>`,
+tree:`<rect x="44" y="60" width="12" height="32" fill="#92400e"/><polygon points="50,6 78,40 64,40 86,66 14,66 36,40 22,40" fill="#16a34a" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>`,
+key:`<circle cx="30" cy="50" r="20" fill="none" stroke="#eab308" stroke-width="10"/><path d="M50 50h42M76 50v16M88 50v12" stroke="#eab308" stroke-width="9" stroke-linecap="round"/>`,
+castle:`<path d="M10 90V36h14v-10h8v10h8V26h8v10h8V26h8v10h14v54z" fill="#c4b5fd" stroke="#5b21b6" stroke-width="4" stroke-linejoin="round"/><path d="M40 90V62a10 10 0 0 1 20 0v28z" fill="#5b21b6"/>`,
+tower:`<rect x="26" y="10" width="48" height="82" rx="3" fill="#60a5fa" stroke="#1d4ed8" stroke-width="4"/><g fill="#fde68a"><rect x="36" y="22" width="10" height="10"/><rect x="54" y="22" width="10" height="10"/><rect x="36" y="42" width="10" height="10"/><rect x="54" y="42" width="10" height="10"/><rect x="36" y="62" width="10" height="10"/><rect x="54" y="62" width="10" height="10"/></g>`,
+crown:`<path d="M10 78L6 30l24 22 20-34 20 34 24-22-4 48z" fill="#f7c948" stroke="#c98a00" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="78" width="80" height="10" rx="3" fill="#c98a00"/>`,
+shield:`<path d="M50 6l38 12v28c0 24-16 40-38 48C28 86 12 70 12 46V18z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/><polygon transform="translate(30 26) scale(.4)" points="${STAR_P}" fill="#f7c948"/>`,
+bolt:`<polygon points="56,4 18,56 44,56 36,96 82,40 54,40" fill="#facc15" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>`,
+coin:`<circle cx="50" cy="50" r="40" fill="#f7c948" stroke="#c98a00" stroke-width="5"/><circle cx="50" cy="50" r="28" fill="none" stroke="#c98a00" stroke-width="4"/><polygon transform="translate(30 30) scale(.4)" points="${STAR_P}" fill="#c98a00"/>`,
+rocket:`<path d="M50 6c18 14 24 36 18 58H32C26 42 32 20 50 6z" fill="#e5e7eb" stroke="#475569" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="38" r="9" fill="#38bdf8" stroke="#475569" stroke-width="3"/><path d="M32 52L16 70l18-2zM68 52l16 18-18-2z" fill="#ef4444"/><path d="M42 68h16l-8 24z" fill="#f97316"/>`,
+clock:`<circle cx="50" cy="50" r="40" fill="#fff" stroke="#0e7490" stroke-width="6"/><path d="M50 26v26l18 10" fill="none" stroke="#0e7490" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+moon:`<path d="M66 10A40 40 0 1 0 90 62 32 32 0 0 1 66 10z" fill="#fde68a" stroke="#ca8a04" stroke-width="4"/>`,
+sun:`<circle cx="50" cy="50" r="20" fill="#fbbf24"/><g stroke="#f59e0b" stroke-width="7" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9"/></g>`,
+speaker:`<path d="M10 38h18l24-20v64L28 62H10z" fill="#38bdf8" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/><path d="M64 36c8 8 8 20 0 28M74 26c14 14 14 34 0 48" fill="none" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/>`,
+bell:`<path d="M50 10c-16 0-26 12-26 28v16l-10 14h72L76 54V38C76 22 66 10 50 10z" fill="#fbbf24" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="84" r="8" fill="#b45309"/>`,
+lock:`<rect x="18" y="42" width="64" height="48" rx="8" fill="#fbbf24" stroke="#b45309" stroke-width="4"/><path d="M32 42V30a18 18 0 0 1 36 0v12" fill="none" stroke="#b45309" stroke-width="8"/>`,
+save:`<rect x="10" y="10" width="80" height="80" rx="8" fill="#3b82f6" stroke="#1e3a8a" stroke-width="4"/><rect x="26" y="10" width="44" height="28" fill="#e2e8f0"/><rect x="24" y="54" width="52" height="36" rx="3" fill="#fff"/>`,
+up:`<path d="M50 10v54M28 32l22-22 22 22" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 66v20h72V66" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>`,
+down:`<path d="M50 62V8M28 40l22 22 22-22" fill="none" stroke="#3b82f6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 66v20h72V66" fill="none" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>`,
+trash:`<path d="M22 28h56l-6 62H28z" fill="#cbd5e1" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/><path d="M14 28h72M38 28V14h24v14M40 44v32M60 44v32" stroke="#64748b" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+flag:`<path d="M20 92V10" stroke="#475569" stroke-width="7" stroke-linecap="round"/><path d="M20 12h60v42H20z" fill="#fff" stroke="#111" stroke-width="3"/><g fill="#111"><rect x="20" y="12" width="15" height="14"/><rect x="50" y="12" width="15" height="14"/><rect x="35" y="26" width="15" height="14"/><rect x="65" y="26" width="15" height="14"/><rect x="20" y="40" width="15" height="14"/><rect x="50" y="40" width="15" height="14"/></g>`,
+puzzle:`<path d="M12 30h22a10 10 0 1 1 20 0h22v22a10 10 0 1 0 0 20v18H54a10 10 0 1 0-20 0H12z" fill="#a855f7" stroke="#6b21a8" stroke-width="4" stroke-linejoin="round"/>`,
+robot:`<path d="M50 6v14" stroke="#475569" stroke-width="5"/><circle cx="50" cy="8" r="6" fill="#ef4444"/><rect x="16" y="20" width="68" height="56" rx="16" fill="#e5e7eb" stroke="#475569" stroke-width="5"/><rect x="26" y="34" width="48" height="26" rx="10" fill="#0f172a"/><circle cx="40" cy="47" r="6" fill="#22d3ee"/><circle cx="60" cy="47" r="6" fill="#22d3ee"/><rect x="34" y="82" width="32" height="10" rx="4" fill="#94a3b8"/>`,
+arm:`<rect x="10" y="38" width="56" height="24" rx="12" fill="#94a3b8" stroke="#475569" stroke-width="4"/><circle cx="76" cy="50" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="4"/>`,
+legs:`<rect x="26" y="8" width="18" height="64" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="4"/><rect x="56" y="8" width="18" height="64" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="4"/><rect x="18" y="74" width="32" height="16" rx="6" fill="#475569"/><rect x="50" y="74" width="32" height="16" rx="6" fill="#475569"/>`,
+box:`<path d="M50 8l38 18v48L50 92 12 74V26z" fill="#d6a15c" stroke="#7c4a14" stroke-width="4" stroke-linejoin="round"/><path d="M12 26l38 18 38-18M50 44v48" fill="none" stroke="#7c4a14" stroke-width="4"/>`,
+search:`<circle cx="42" cy="42" r="28" fill="#e0f2fe" stroke="#0369a1" stroke-width="8"/><path d="M62 62l28 28" stroke="#0369a1" stroke-width="12" stroke-linecap="round"/>`,
+link:`<rect x="6" y="34" width="46" height="32" rx="16" fill="none" stroke="#3b82f6" stroke-width="10"/><rect x="48" y="34" width="46" height="32" rx="16" fill="none" stroke="#3b82f6" stroke-width="10"/>`,
+phone:`<rect x="26" y="6" width="48" height="88" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="4"/><rect x="32" y="16" width="36" height="62" fill="#38bdf8"/><circle cx="50" cy="86" r="4" fill="#94a3b8"/>`,
+q:`<circle cx="50" cy="50" r="42" fill="#3b82f6"/><path d="M36 38a14 14 0 1 1 20 12c-4 3-6 5-6 12" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="76" r="5" fill="#fff"/>`,
+kid:`<circle cx="50" cy="52" r="34" fill="#fcd9b6" stroke="#b45309" stroke-width="3"/><path d="M16 46C16 20 40 12 54 16c20 2 30 14 30 30-10-10-22-14-34-14-14 0-24 6-34 14z" fill="#5b3a1e"/><circle cx="38" cy="54" r="4" fill="#222"/><circle cx="62" cy="54" r="4" fill="#222"/><path d="M38 68q12 10 24 0" fill="none" stroke="#a8323e" stroke-width="4" stroke-linecap="round"/>`,
+target:`<circle cx="50" cy="50" r="42" fill="#fff" stroke="#ef4444" stroke-width="8"/><circle cx="50" cy="50" r="26" fill="#fff" stroke="#ef4444" stroke-width="8"/><circle cx="50" cy="50" r="9" fill="#ef4444"/>`,
+road:`<rect x="6" y="6" width="88" height="88" rx="8" fill="#64748b"/><path d="M50 10v80" stroke="#fde68a" stroke-width="6" stroke-dasharray="14 10"/>`,
+drop:`<path d="M50 6C32 32 20 46 20 62a30 30 0 0 0 60 0C80 46 68 32 50 6z" fill="#38bdf8" stroke="#0369a1" stroke-width="4"/>`,
+flower:`<g fill="#f472b6"><circle cx="50" cy="26" r="16"/><circle cx="74" cy="44" r="16"/><circle cx="64" cy="72" r="16"/><circle cx="36" cy="72" r="16"/><circle cx="26" cy="44" r="16"/></g><circle cx="50" cy="52" r="13" fill="#fde047"/>`,
+flame:`<path d="M50 6c4 22 26 30 26 54a26 26 0 0 1-52 0c0-14 8-20 12-30 4 6 6 10 10 12 0-14 0-24 4-36z" fill="#f97316" stroke="#b91c1c" stroke-width="3"/>`,
+arrup:`<path d="M50 90V20M24 44l26-26 26 26" fill="none" stroke="#3b82f6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`,
+stop:`<rect x="20" y="20" width="60" height="60" rx="8" fill="#ef4444"/>`,
+pause:`<rect x="24" y="18" width="18" height="64" rx="4" fill="#64748b"/><rect x="58" y="18" width="18" height="64" rx="4" fill="#64748b"/>`,
+gift:`<rect x="12" y="38" width="76" height="52" rx="4" fill="#ef4444"/><rect x="8" y="26" width="84" height="16" rx="3" fill="#f87171"/><path d="M50 26v64" stroke="#fde68a" stroke-width="10"/><path d="M50 26C36 8 20 14 28 24M50 26c14-18 30-12 22-2" fill="none" stroke="#fde68a" stroke-width="6"/>`
+};
+const EALIAS={sprout:'tree',cal:'note',chart:'note',cake:'gift',abc:'book',swap:'refresh',shop:'castle',beach:'sun',eraser:'brush',person:'kid'};
+const EMAP={'⭐':'star','🌟':'star','✨':'star','🌠':'star','★':'star','☆':'starx','🏆':'trophy','🥇':'medal','🥈':'medal','🎖':'medal','📖':'book','📚':'books','📕':'book','📝':'note','📜':'note','📂':'note','📋':'note','📊':'note','📅':'note','🎮':'pad','🌍':'globe','🌐':'globe','🗺':'map','💡':'bulb','⚙':'gear','🛠':'gear','🏠':'home','✅':'check','✓':'check','❌':'cross','✕':'cross','🔄':'refresh','↔':'refresh','❤':'heart','💔':'heartx','🧠':'brain','🔬':'flask','🧪':'flask','⚗':'flask','🔢':'calc','💻':'code','🎨':'palette','🖌':'brush','🖊':'brush','🧹':'brush','👨‍🍳':'chef','💼':'brief','🏔':'mount','⛰':'mount','💎':'gem','🌲':'tree','🌳':'tree','🌱':'tree','🔑':'key','🗝':'key','🔐':'key','🏰':'castle','🏘':'castle','🏪':'castle','🏢':'tower','🏙':'tower','👑':'crown','🛡':'shield','⚡':'bolt','💰':'coin','🚀':'rocket','⏱':'clock','⏰':'clock','🌙':'moon','☀':'sun','🌤':'sun','🏖':'sun','🔊':'speaker','🔔':'bell','🔒':'lock','💾':'save','📤':'up','📥':'down','⬇':'down','🗑':'trash','🏁':'flag','🧩':'puzzle','🤖':'robot','👾':'robot','🦾':'arm','🦿':'legs','📦':'box','🧱':'box','🔍':'search','🔗':'link','📱':'phone','📲':'phone','❓':'q','🤔':'q','🧒':'kid','👶':'kid','👦':'kid','🎯':'target','🛣':'road','💧':'drop','🌊':'drop','🌸':'flower','🔥':'flame','⬆':'arrup','⏹':'stop','⏸':'pause','🎁':'gift','🎂':'gift','🔴':'dot:#ef4444','🟡':'dot:#f7c948','🟢':'dot:#22c55e','🟫':'sq:#8b5a2b','🟩':'sq:#4caf50','🔡':'book','🔤':'book'};
+function iconHTML(n){
+  if(!n)return '';let body;
+  if(n.startsWith('dot:'))body=`<circle cx="50" cy="50" r="36" fill="${n.slice(4)}" stroke="rgba(0,0,0,.3)" stroke-width="4"/>`;
+  else if(n.startsWith('sq:'))body=`<rect x="10" y="10" width="80" height="80" rx="10" fill="${n.slice(3)}" stroke="rgba(0,0,0,.3)" stroke-width="4"/>`;
+  else body=ICO[EALIAS[n]||n];
+  return body?`<svg class="ico" viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`:'';
+}
+const EM='[\\u{1F000}-\\u{1FAFF}\\u2600-\\u27BF\\u2B00-\\u2BFF\\u2300-\\u23FF]';
+const EMO_G=new RegExp(EM+'(?:\\uFE0F|[\\u{1F3FB}-\\u{1F3FF}]|\\u200D'+EM+')*','gu'),EMO_T=new RegExp(EM+'|\\uFE0F','u');
+const SKIPN=/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/;
+function swapNode(n){
+  const t=n.nodeValue,f=document.createDocumentFragment();let last=0,m;EMO_G.lastIndex=0;
+  while((m=EMO_G.exec(t))){
+    if(m.index>last)f.appendChild(document.createTextNode(t.slice(last,m.index).replace(/\uFE0F/g,'')));
+    const k=m[0].replace(/\uFE0F/g,''),h=iconHTML(EMAP[k]||EMAP[[...k][0]]);
+    if(h){const tp=document.createElement('template');tp.innerHTML=h;f.appendChild(tp.content)}
+    last=m.index+m[0].length;
+  }
+  if(last<t.length)f.appendChild(document.createTextNode(t.slice(last).replace(/\uFE0F/g,'')));
+  if(n.parentNode)n.parentNode.replaceChild(f,n);
+}
+function emojiToSvg(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>(!n.parentNode||SKIPN.test(n.parentNode.nodeName))?NodeFilter.FILTER_REJECT:EMO_T.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+  const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(swapNode);
+  if(root.querySelectorAll)root.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(e=>['placeholder','title','aria-label','alt'].forEach(a=>{const v=e.getAttribute(a);if(v&&EMO_T.test(v))e.setAttribute(a,v.replace(EMO_G,'').replace(/\uFE0F/g,'').trim())}));
+}
+function startEmojiGuard(){
+  emojiToSvg(document.body);
+  new MutationObserver(ms=>{for(const m of ms){
+    if(m.type==='characterData'){const n=m.target;if(n.parentNode&&!SKIPN.test(n.parentNode.nodeName)&&EMO_T.test(n.nodeValue))swapNode(n)}
+    else m.addedNodes.forEach(n=>{if(n.nodeType===3){if(n.parentNode&&!SKIPN.test(n.parentNode.nodeName)&&EMO_T.test(n.nodeValue))swapNode(n)}else if(n.nodeType===1)emojiToSvg(n)})}
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+
+// ═══════════ DAILY MISSION ═══════════
+const DAILY_POOL=['pattern','odd','math','shapes','seq','maze','catch','quiz_sci','quiz_geo','quiz_lang','quiz_islam'];
+function dailyId(){const d=new Date(),seed=d.getFullYear()*372+d.getMonth()*31+d.getDate();return DAILY_POOL[seed%DAILY_POOL.length]}
+function dailyDone(){return !!(S.daily&&S.daily.d===new Date().toDateString()&&S.daily.done)}
+function renderDaily(){
+  const el=document.getElementById('daily');if(!el||typeof GM==='undefined')return;const g=GM[dailyId()];if(!g)return;
+  const stars=Object.values(S.gp).reduce((a,x)=>a+x.stars,0),done=dailyDone();
+  el.innerHTML=`<div class="daily-in"><div class="daily-ic">${g.ic}</div><div class="daily-tx"><div class="daily-tt">مهمة اليوم: ${g.title}</div><div class="daily-sub">${done?'أحسنت! أنجزت مهمة اليوم وكسبت 50 نقطة.':'احصل على نجمتين أو أكثر لتكسب 50 نقطة إضافية.'}</div></div><div class="daily-st"><span>⭐ ${stars}</span><span>🔥 ${S.stats.streak||0} يوم</span></div>${done?'<span class="btn btn-green btn-sm" style="pointer-events:none">✅ تمت</span>':`<button class="btn btn-gold btn-sm" onclick="openGame('${g.id}')">ابدأ</button>`}</div>`;
+}
+
 // ═══════════════ INIT ═══════════════
 function init(){
   loadGame();
+  startEmojiGuard();
   const ca=document.getElementById('code-area');if(ca)window._codeHTML=ca.innerHTML;
   createParticles();
   
